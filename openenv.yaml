@@ -1,0 +1,65 @@
+name: email-triage-env
+version: "1.0.0"
+description: >
+  An agent environment that simulates email triage — sorting, prioritising,
+  drafting replies, and flagging spam across a realistic inbox.
+
+tags:
+  - openenv
+  - email
+  - triage
+  - productivity
+
+author: prerna-patil
+
+observation_space:
+  type: object
+  properties:
+    inbox:
+      type: array
+      items:
+        type: object
+    current_email:
+      type: object
+    action_history:
+      type: array
+      items:
+        type: string
+    step_count:
+      type: integer
+
+action_space:
+  type: object
+  properties:
+    action_type:
+      type: string
+      enum:
+        - archive
+        - reply
+        - flag_urgent
+        - mark_spam
+        - forward
+        - do_nothing
+    email_id:
+      type: string
+    reply_text:
+      type: string
+      nullable: true
+    forward_to:
+      type: string
+      nullable: true
+
+reward_range: [-1.0, 1.2]
+
+tasks:
+  - id: sort_inbox
+    difficulty: easy
+    description: Correctly categorise emails as urgent, normal, or spam
+
+  - id: reply_professionally
+    difficulty: medium
+    description: Draft appropriate replies to customer support emails
+
+  - id: triage_under_pressure
+    difficulty: hard
+    description: Process mixed emails efficiently within limited steps
