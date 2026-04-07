@@ -1,3 +1,12 @@
+---
+title: Email Triage Env
+emoji: 📧
+colorFrom: blue
+colorTo: purple
+sdk: docker
+pinned: false
+---
+
 # 🚀 AI Email Executive Environment (OpenEnv)
 
 A realistic agent evaluation environment simulating **email triage, prioritisation, and response generation** in a professional workflow.
